@@ -1,0 +1,34 @@
+Flask
+Werkzeug
+Pillow
+PyPDF2
+pytesseract
+pdf2image
+python-dotenv
+pymupdf
+
+# API
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+requests
+
+# PDF + OCR
+pillow
+
+# AI / Embeddings / RAG
+chromadb
+langchain
+sentence-transformers
+
+# Smart redaction model
+spacy
+tqdm
+
+# yolo labeles requirments
+ultralytics
+opencv-python
+
+pandas==2.1.4
+numpy==1.26.4

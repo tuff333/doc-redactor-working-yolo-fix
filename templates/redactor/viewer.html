@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Documents</h1>
+
+{% if active_doc %}
+  <h2>Active Document: {{ active_doc.original_name }}</h2>
+  <p>Stored as: {{ active_doc.filename }}</p>
+  <p>Uploaded at: {{ active_doc.uploaded_at }}</p>
+
+  <div class="viewer-layout" style="display:flex; gap:20px;">
+
+    <!-- LEFT: Thumbnails -->
+    <div class="thumbnails" style="width:200px; overflow-y:auto; border-right:1px solid #ccc; padding-right:10px;">
+      <h3>Pages</h3>
+
+      {% for p in range(1, page_count + 1) %}
+        <div class="thumb" data-page="{{ p }}" style="margin-bottom:10px; cursor:pointer;">
+          <img src="{{ url_for('redactor.page_image', doc_id=active_doc.id, page=p) }}"
+               alt="Page {{ p }}"
+               style="width:100%; border:1px solid #aaa;">
+          <span>Page {{ p }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- CENTER: Page Viewer -->
+    <div class="page-viewer" style="flex-grow:1; max-width:60%;">
+
+      <h3>Page View</h3>
+
+      <div id="pageContainer" class="page-container" style="position:relative; width:100%; min-height:600px; border:1px solid #ccc; background:#f8f8f8;">
+        <div class="page-wrapper" style="position:relative; display:inline-block;">
+          <img id="pageImage" class="page-image" alt="Page" style="display:block; max-width:100%; transform-origin:top left;">
+          <canvas id="redactionCanvas" style="position:absolute; left:0; top:0; pointer-events:auto;"></canvas>
+        </div>
+      </div>
+
+      <div class="controls" style="margin-top:10px;">
+        <button id="zoomIn">Zoom +</button>
+        <button id="zoomOut">Zoom -</button>
+        <button id="togglePreviewBtn">Preview Redactions: OFF</button>
+      </div>
+
+      <div class="ocr-search" style="margin-top:20px;">
+        <h3>Search OCR Text</h3>
+        <input type="text" id="ocrQuery" placeholder="Search text..." style="width:200px;">
+        <button id="ocrSearchBtn">Search</button>
+        <ul id="ocrResults" style="margin-top:10px;"></ul>
+      </div>
+
+      <div class="actions" style="margin-top:20px;">
+        <button id="runOcrBtn" data-doc-id="{{ active_doc.id }}">Run OCR</button>
+        <button id="applyRedactionsBtn" data-doc-id="{{ active_doc.id }}">Apply Redactions</button>
+      </div>
+
+      <p style="margin-top:20px;">
+        <a href="{{ url_for('redactor.close', doc_id=active_doc.id) }}">Close</a>
+      </p>
+
+    </div>
+
+    <!-- RIGHT: Redaction Suggestions -->
+    <div class="suggestions-panel" style="width:260px; border-left:1px solid #ccc; padding-left:10px;">
+      <h3>Redaction Suggestions</h3>
+      <p style="font-size:0.9em; color:#555;">
+        Suggestions from trained model (PII, addresses, phones, emails, etc.).<br>
+        Click a suggestion to add redaction boxes on all pages.
+      </p>
+      <button id="loadSuggestionsBtn" data-doc-id="{{ active_doc.id }}">Load Suggestions</button>
+      <ul id="suggestionsList" style="margin-top:10px; max-height:400px; overflow-y:auto;"></ul>
+    </div>
+
+  </div>
+{% endif %}
+
+<h2>All Documents</h2>
+<ul>
+  {% for d in documents %}
+    <li>
+      <a href="{{ url_for('redactor.viewer', doc_id=d.id) }}">
+        {{ d.original_name }} ({{ d.filename }})
+      </a> – {{ d.uploaded_at }}
+    </li>
+  {% endfor %}
+</ul>
+
+<!-- Alert container -->
+<div id="alertContainer" class="alert-container"></div>
+
+<script src="{{ url_for('static', filename='js/redactor.js') }}"></script>
+
+{% endblock %}

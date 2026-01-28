@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Settings</h1>
+
+<form id="settingsForm">
+  <div>
+    <label>App Name</label><br>
+    <input type="text" name="app_name" value="{{ settings.get('app_name', '') }}" style="width:300px;">
+  </div>
+
+  <div style="margin-top:10px;">
+    <label>Default OCR Language</label><br>
+    <input type="text" name="default_ocr_language" value="{{ settings.get('default_ocr_language', 'eng') }}">
+  </div>
+
+  <div style="margin-top:10px;">
+    <label>Default Redaction Color</label><br>
+    <input type="color" name="default_redaction_color" value="{{ settings.get('default_redaction_color', '#000000') }}">
+  </div>
+
+  <div style="margin-top:10px;">
+    <label>
+      <input type="checkbox" name="keep_temp_files" {% if settings.get('keep_temp_files') %}checked{% endif %}>
+      Keep temporary files (thumbnails, OCR intermediates)
+    </label>
+  </div>
+
+  <hr style="margin:20px 0;">
+
+  <div>
+    <label>
+      <input type="checkbox" name="allow_uploads" {% if settings.get('allow_uploads', True) %}checked{% endif %}>
+      Allow new PDF uploads
+    </label>
+  </div>
+
+  <div style="margin-top:10px;">
+    <label>
+      <input type="checkbox" name="allow_redacted_output" {% if settings.get('allow_redacted_output', True) %}checked{% endif %}>
+      Allow generating redacted output PDFs
+    </label>
+  </div>
+
+  <p style="margin-top:10px; font-size:0.9em; color:#555;">
+    When redacted output is disabled, redaction actions will be blocked until re-enabled.
+  </p>
+
+  <div style="margin-top:20px;">
+    <button type="submit">Save</button>
+  </div>
+</form>
+
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

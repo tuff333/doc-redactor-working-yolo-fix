@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<p>Uploads: {{ stats.total_documents }} | Redactions: {{ stats.total_redactions }} | History: {{ stats.total_history }}</p>
+
+<div id="dropZone" class="drop-zone">
+  <p>Drag & drop a PDF here, or click to select.</p>
+</div>
+
+<form id="uploadForm" method="post" action="{{ url_for('redactor.upload') }}" enctype="multipart/form-data" style="display:none;">
+  <input type="file" name="file" id="fileInput" accept="application/pdf">
+</form>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% endblock %}

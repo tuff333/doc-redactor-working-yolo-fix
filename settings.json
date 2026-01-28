@@ -1,0 +1,8 @@
+{
+  "app_name": "Redactor \u2013 PDF Automation & OCR Suite",
+  "default_ocr_language": "eng",
+  "default_redaction_color": "#000000",
+  "keep_temp_files": false,
+  "allow_uploads": true,
+  "allow_redacted_output": true
+}

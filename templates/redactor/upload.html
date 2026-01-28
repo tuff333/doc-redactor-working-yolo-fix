@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Upload PDF</h1>
+
+{% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form id="uploadForm" method="post" enctype="multipart/form-data">
+  <div>
+    <label>Select PDF file:</label><br>
+    <input type="file" name="file" id="fileInput" accept="application/pdf">
+  </div>
+  <div style="margin-top:10px;">
+    <button type="submit">Upload</button>
+  </div>
+</form>
+
+<div id="dropZone" class="drop-zone">
+  <p>Drag & drop a PDF here, or click to select.</p>
+</div>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% endblock %}
